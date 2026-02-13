@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accès Secret ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    background: black;
+}
+
+/* Écran mot de passe */
+#lockScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff4e50, #fc913a);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* Site principal */
+#mainContent {
+    display: none;
+    background: linear-gradient(45deg, #ff4e50, #fc913a, #f9d423);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.heart {
+    position: fixed;
+    color: pink;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Écran de verrouillage -->
+<div id="lockScreen">
+    <h2>Entre le mot secret 💖</h2>
+    <input type="password" id="password" placeholder="Mot secret">
+    <button onclick="checkPassword()">Entrer</button>
+</div>
+
+<!-- Contenu principal -->
+<div id="mainContent">
+    <canvas id="fireworks"></canvas>
+    <div class="container">
+        <h1 id="typing"></h1>
+        <button onclick="startSurprise()">Clique ici mon amour ❤️</button>
+        <h2 id="finalMessage" style="display:none;">
+            💍 Tu es mon bonheur éternel.<br>
+            Je t’aimerai pour toujours ❤️<br>
+            Joyeuse Saint-Valentin 🎆
+        </h2>
+    </div>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+
+/* 🔐 Mot de passe Unknown*/
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if(pass === "Unknown") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        typeEffect();
+    } else {
+        alert("Mauvais mot secret ❤️");
+    }
+}
+
+/* ✍️ Effet machine à écrire */
+const text = "Depuis que tu es entrée dans ma vie, tout est devenu magique...";
+let index = 0;
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 70);
+    }
+}
+
+/* ❤️ Pluie de cœurs */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+/* 🎆 Feux d'artifice */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function firework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height/2;
+    for(let i=0; i<100; i++) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI*2);
+        ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+        ctx.fill();
+    }
+}
+
+function startSurprise() {
+    document.getElementById("music").play();
+    document.getElementById("finalMessage").style.display = "block";
+    for(let i=0;i<5;i++){
+        setTimeout(firework, i*500);
+    }
+}
+
+</script>
+
+</body>
+</html>
